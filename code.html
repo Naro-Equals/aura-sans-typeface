@@ -3,11 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aura Sans — Juego Completo de Glifos SVG</title>
+  <title>Aura Sans — Espécimen Tipográfico</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            aura: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ink: '#111214',
+            paper: '#F7F6F3',
+            card: '#FFFFFF',
+            muted: '#666B75',
+            line: '#E5E3DD',
+            accent: '#2563EB',
+          }
+        }
+      }
+    }
+  </script>
   <style>
     body {
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -17,220 +36,354 @@
       padding: 0;
       -webkit-font-smoothing: antialiased;
     }
-    .glyph-card {
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
     }
-    .glyph-card:hover {
+    input[type="range"] {
+      accent-color: #111214;
+    }
+    .glyph-cell {
+      transition: all 0.15s ease;
+    }
+    .glyph-cell:hover {
+      background-color: #111214;
+      color: #FFFFFF;
       transform: translateY(-2px);
-      border-color: #111214;
-      box-shadow: 0 6px 16px rgba(17, 18, 20, 0.08);
-    }
-    .glyph-card svg {
-      overflow: visible;
-    }
-    .guides-on .metric-guide {
-      opacity: 1;
-    }
-    .metric-guide {
-      opacity: 0;
-      transition: opacity 0.2s ease;
     }
   </style>
 </head>
-<body class="w-[1080px] bg-[#F7F6F3] text-[#111214] p-8 space-y-6 guides-on" id="sheetRoot">
+<body class="w-[1080px] bg-paper text-ink p-8 space-y-6">
 
-  <!-- Header -->
-  <header class="rounded-2xl bg-[#15171A] text-white p-7 flex items-center justify-between border border-white/10">
-    <div class="space-y-1.5">
-      <div class="flex items-center gap-2.5">
-        <span class="w-1 h-4 bg-blue-500 rounded-full"></span>
-        <span class="text-[11px] uppercase tracking-[0.2em] text-white/65 font-semibold">Aura Sans · Vectores SVG (100×100 em-box)</span>
+  <!-- 1. HERO SPECIMEN BANNER (Inspirado en la referencia formal-casual) -->
+  <section class="relative overflow-hidden rounded-2xl bg-[#15171A] text-white p-10 shadow-sm border border-white/10">
+    <!-- Subtle editorial gradient & grain feel -->
+    <div class="absolute inset-0 bg-gradient-to-br from-[#23272E] via-[#15171A] to-[#0D0E10] opacity-95"></div>
+    <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-white/[0.03] blur-2xl pointer-events-none"></div>
+
+    <div class="relative z-10 flex flex-col justify-between gap-8">
+      <!-- Top bar -->
+      <div class="flex items-center justify-between border-b border-white/15 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="inline-block w-1 h-5 bg-white rounded-full"></span>
+          <span class="text-xs font-medium tracking-[0.2em] uppercase text-white/75">Espécimen Tipográfico · v1.0</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-white/65 tabular-nums">
+          <span class="px-2.5 py-1 rounded-full bg-white/10 text-white/90">Formal + Casual</span>
+          <span class="px-2.5 py-1 rounded-full bg-white/10 text-white/90">Móvil · TV · Proyectos</span>
+        </div>
       </div>
-      <h1 class="text-2xl font-bold tracking-tight">Juego Completo de Glifos: A–Z, a–z, 0–9 y Símbolos</h1>
-      <p class="text-xs text-white/70">Haz clic en cualquier glifo para copiar su código SVG individual, o exporta todo el bloque a Figma / ZIP.</p>
-    </div>
-    <div class="flex items-center gap-2.5">
-      <button onclick="toggleGuides()" id="guideBtn" class="px-3.5 py-2 rounded-lg text-xs font-medium bg-white/15 hover:bg-white/25 text-white transition">
-        Ocultar guías
-      </button>
-    </div>
-  </header>
 
-  <!-- Toast notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-[#111214] text-white text-xs font-medium shadow-lg">
-    SVG copiado al portapapeles
-  </div>
+      <!-- Custom SVG Display Wordmark with signature formal-casual curved terminals -->
+      <div class="py-2">
+        <p class="text-xs tracking-[0.22em] uppercase text-white/60 mb-3">
+          Estructura geométrica limpia con remates sutilmente orgánicos
+        </p>
 
-  <!-- Sections container -->
-  <main id="glyphSections" class="space-y-6"></main>
+        <svg viewBox="0 0 960 132" class="w-full max-w-[920px] h-auto overflow-visible" aria-label="AURA SANS">
+          <!-- Baseline & x-height technical guides -->
+          <line x1="0" y1="18" x2="960" y2="18" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4" stroke-width="1"/>
+          <line x1="0" y1="112" x2="960" y2="112" stroke="rgba(37,99,235,0.55)" stroke-width="1"/>
+          <text x="955" y="14" text-anchor="end" fill="rgba(255,255,255,0.4)" font-size="9" font-family="Plus Jakarta Sans" letter-spacing="1.5">ALTURA MAYÚSCULAS</text>
+          <text x="955" y="126" text-anchor="end" fill="rgba(96,165,250,0.85)" font-size="9" font-family="Plus Jakarta Sans" letter-spacing="1.5">LÍNEA BASE</text>
+
+          <!-- Custom Letterforms: A U R A   S A N S -->
+          <g fill="none" stroke="#FFFFFF" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round">
+            <!-- A (with soft curved crossbar & subtle tail) -->
+            <path d="M 16 112 L 48 20 L 80 112" />
+            <path d="M 27 80 Q 48 73 69 80" />
+
+            <!-- U -->
+            <path d="M 108 20 L 108 78 C 108 102 124 113 142 113 C 160 113 176 102 176 78 L 176 20" />
+
+            <!-- R (with signature casual curved leg) -->
+            <path d="M 208 112 L 208 20 L 246 20 C 264 20 274 30 274 45 C 274 60 264 70 246 70 L 208 70" />
+            <path d="M 242 70 C 258 84 264 108 278 112" />
+
+            <!-- A -->
+            <path d="M 304 112 L 336 20 L 368 112" />
+            <path d="M 315 80 Q 336 73 357 80" />
+
+            <!-- S (open casual aperture) -->
+            <path d="M 484 34 C 478 22 465 18 450 18 C 431 18 420 28 420 41 C 420 56 435 61 454 65 C 474 69 488 76 488 92 C 488 106 474 114 453 114 C 435 114 422 107 416 96" />
+
+            <!-- A -->
+            <path d="M 516 112 L 548 20 L 580 112" />
+            <path d="M 527 80 Q 548 73 569 80" />
+
+            <!-- N -->
+            <path d="M 610 112 L 610 20 L 672 112 L 672 20" />
+
+            <!-- S (with subtle friendly terminal flourish) -->
+            <path d="M 768 34 C 762 22 749 18 734 18 C 715 18 704 28 704 41 C 704 56 719 61 738 65 C 758 69 772 76 772 92 C 772 106 758 114 737 114 C 719 114 706 107 700 96" />
+          </g>
+
+          <!-- Anatomical callout dots -->
+          <circle cx="278" cy="112" r="4.5" fill="#3B82F6" />
+          <circle cx="450" cy="18" r="4.5" fill="#3B82F6" />
+          <circle cx="48" cy="76" r="4.5" fill="#3B82F6" />
+        </svg>
+      </div>
+
+      <!-- Bottom metadata & 3 key design pillars -->
+      <div class="grid grid-cols-3 gap-6 pt-4 border-t border-white/15">
+        <div>
+          <p class="text-[11px] uppercase tracking-wider text-blue-400 font-semibold mb-1">01 · Altura X Generosa</p>
+          <p class="text-xs text-white/75 leading-relaxed">Mantiene las minúsculas claras a 12px–16px en pantallas de teléfono sin perder elegancia.</p>
+        </div>
+        <div>
+          <p class="text-[11px] uppercase tracking-wider text-blue-400 font-semibold mb-1">02 · Apertura Amplia</p>
+          <p class="text-xs text-white/75 leading-relaxed">Evita que letras como <span class="text-white font-semibold">c, e, s, a</span> se empasten a 3 metros de distancia en Smart TV.</p>
+        </div>
+        <div>
+          <p class="text-[11px] uppercase tracking-wider text-blue-400 font-semibold mb-1">03 · Balance Formal-Casual</p>
+          <p class="text-xs text-white/75 leading-relaxed">Trazos rectos profesionales con curvas suaves en remates y barras para proyectos versátiles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PROBADOR INTERACTIVO (Live Type Tester) -->
+  <section class="rounded-2xl bg-card border border-line p-7 shadow-sm">
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-line">
+      <div>
+        <h2 class="text-sm font-semibold tracking-tight text-ink">Probador Interactivo</h2>
+        <p class="text-xs text-muted">Escribe tu propio texto y prueba cómo se adapta a cada contexto.</p>
+      </div>
+
+      <!-- Context Presets -->
+      <div class="flex items-center gap-2">
+        <button onclick="applyPreset('casual')" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-ink text-white transition">Casual / Marca</button>
+        <button onclick="applyPreset('formal')" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-paper text-ink hover:bg-line transition">Formal / Editorial</button>
+        <button onclick="applyPreset('mobile')" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-paper text-ink hover:bg-line transition">UI Teléfono</button>
+        <button onclick="applyPreset('tv')" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-paper text-ink hover:bg-line transition">Smart TV</button>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="grid grid-cols-3 gap-6 py-4 border-b border-line text-xs">
+      <label class="flex flex-col gap-1.5">
+        <div class="flex justify-between text-muted">
+          <span>Tamaño</span>
+          <span id="sizeVal" class="font-semibold text-ink tabular-nums">40px</span>
+        </div>
+        <input id="sizeRange" type="range" min="14" max="72" value="40" oninput="updateTester()" />
+      </label>
+
+      <label class="flex flex-col gap-1.5">
+        <div class="flex justify-between text-muted">
+          <span>Peso</span>
+          <span id="weightVal" class="font-semibold text-ink tabular-nums">600 SemiBold</span>
+        </div>
+        <input id="weightRange" type="range" min="300" max="800" step="100" value="600" oninput="updateTester()" />
+      </label>
+
+      <label class="flex flex-col gap-1.5">
+        <div class="flex justify-between text-muted">
+          <span>Espaciado (Tracking)</span>
+          <span id="trackVal" class="font-semibold text-ink tabular-nums">-0.02em</span>
+        </div>
+        <input id="trackRange" type="range" min="-4" max="10" step="1" value="-2" oninput="updateTester()" />
+      </label>
+    </div>
+
+    <!-- Editable Preview Area -->
+    <div class="pt-5">
+      <textarea
+        id="testerInput"
+        rows="2"
+        class="w-full bg-transparent border-0 focus:outline-none resize-none text-ink leading-tight"
+        style="font-size: 40px; font-weight: 600; letter-spacing: -0.02em;"
+      >Diseño claro para cualquier pantalla, de bolsillo a sala.</textarea>
+    </div>
+  </section>
+
+  <!-- 3. MAPA DE CARACTERES & ESCALA DE PESOS -->
+  <section class="grid grid-cols-12 gap-6">
+    <!-- Character Grid -->
+    <div class="col-span-7 rounded-2xl bg-card border border-line p-7 shadow-sm flex flex-col justify-between">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-sm font-semibold text-ink">Mapa de Caracteres (Español + Tabulares)</h2>
+        <span class="text-[11px] text-muted">Pasa el cursor para inspeccionar</span>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <p class="text-[10px] uppercase tracking-widest text-muted mb-2">Mayúsculas & Acentos</p>
+          <div id="upperGrid" class="grid grid-cols-10 gap-1.5 text-center text-lg font-medium"></div>
+        </div>
+        <div>
+          <p class="text-[10px] uppercase tracking-widest text-muted mb-2">Minúsculas</p>
+          <div id="lowerGrid" class="grid grid-cols-10 gap-1.5 text-center text-lg font-normal"></div>
+        </div>
+        <div>
+          <p class="text-[10px] uppercase tracking-widest text-muted mb-2">Numerales Tabulares & Signos</p>
+          <div id="numGrid" class="grid grid-cols-10 gap-1.5 text-center text-lg font-semibold tabular-nums"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Weight Hierarchy -->
+    <div class="col-span-5 rounded-2xl bg-card border border-line p-7 shadow-sm flex flex-col justify-between">
+      <h2 class="text-sm font-semibold text-ink mb-4">Familia de Pesos</h2>
+      <div class="space-y-3.5">
+        <div class="flex items-baseline justify-between border-b border-line pb-2.5">
+          <span class="text-xl font-light">Aura Light</span>
+          <span class="text-xs text-muted tabular-nums">300 · Subtítulos TV</span>
+        </div>
+        <div class="flex items-baseline justify-between border-b border-line pb-2.5">
+          <span class="text-xl font-normal">Aura Regular</span>
+          <span class="text-xs text-muted tabular-nums">400 · Lectura Móvil</span>
+        </div>
+        <div class="flex items-baseline justify-between border-b border-line pb-2.5">
+          <span class="text-xl font-medium">Aura Medium</span>
+          <span class="text-xs text-muted tabular-nums">500 · Botones y Menús</span>
+        </div>
+        <div class="flex items-baseline justify-between border-b border-line pb-2.5">
+          <span class="text-xl font-semibold">Aura SemiBold</span>
+          <span class="text-xs text-muted tabular-nums">600 · Tarjetas y UI</span>
+        </div>
+        <div class="flex items-baseline justify-between">
+          <span class="text-xl font-bold">Aura Bold</span>
+          <span class="text-xs text-muted tabular-nums">700 · Titulares</span>
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-line flex items-center justify-between text-xs text-muted tabular-nums">
+        <span>03 NOV 2026</span>
+        <span>16:30 · 4K HDR</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. VISTA PREVIA MULTIDISPOSITIVO (Teléfonos · Smart TV · Proyectos) -->
+  <section class="space-y-3">
+    <div class="flex items-center justify-between">
+      <h2 class="text-sm font-semibold text-ink">Prueba en Contexto Real</h2>
+      <span class="text-xs text-muted">Cómo rinde la misma fuente en 3 distancias de lectura</span>
+    </div>
+
+    <div class="grid grid-cols-12 gap-5">
+      <!-- A. Teléfono -->
+      <div class="col-span-4 rounded-2xl bg-card border border-line p-5 shadow-sm flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold text-ink">1. Teléfono (35 cm)</span>
+          <span class="text-[11px] px-2 py-0.5 rounded bg-paper text-muted tabular-nums">14px – 18px</span>
+        </div>
+        <div class="rounded-xl bg-[#F4F5F7] p-4 border border-line space-y-3">
+          <div class="flex items-center justify-between text-[11px] text-muted font-medium tabular-nums">
+            <span>09:41</span>
+            <span>5G · 92%</span>
+          </div>
+          <div class="bg-white rounded-xl p-3.5 shadow-sm space-y-1.5">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-accent">Resumen Diario</p>
+            <h3 class="text-base font-bold text-ink leading-snug">Tu reunión de diseño empieza en 15 min</h3>
+            <p class="text-xs text-muted leading-relaxed">Revisa los últimos ajustes del prototipo antes de compartir pantalla.</p>
+          </div>
+          <div class="flex gap-2">
+            <span class="flex-1 text-center py-2 rounded-lg bg-ink text-white text-xs font-medium">Unirse ahora</span>
+            <span class="px-3 py-2 rounded-lg bg-white border border-line text-xs font-medium text-ink">Posponer</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- B. Smart TV -->
+      <div class="col-span-4 rounded-2xl bg-[#111317] text-white p-5 shadow-sm flex flex-col justify-between border border-white/10">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold text-white">2. Smart TV (3 metros)</span>
+          <span class="text-[11px] px-2 py-0.5 rounded bg-white/10 text-white/75 tabular-nums">28px – 42px</span>
+        </div>
+        <div class="rounded-xl bg-gradient-to-br from-[#1E2430] to-[#0E1014] p-5 border border-white/10 space-y-3">
+          <div class="flex items-center gap-2 text-[11px] text-blue-400 font-semibold tracking-wider uppercase">
+            <span>Estreno</span>
+            <span class="text-white/40">·</span>
+            <span class="text-white/70 tabular-nums">2026 · 4K</span>
+          </div>
+          <h3 class="text-2xl font-bold tracking-tight leading-tight text-white">Horizontes del Sur</h3>
+          <p class="text-xs text-white/75 leading-relaxed">Documental sobre arquitectura costera y vida cotidiana.</p>
+          <div class="pt-1 flex items-center gap-2">
+            <span class="px-3.5 py-1.5 rounded-md bg-white text-ink text-xs font-semibold">▶ Reproducir</span>
+            <span class="px-3 py-1.5 rounded-md bg-white/15 text-white text-xs font-medium">Mi lista</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- C. Proyectos / Web / Presentación -->
+      <div class="col-span-4 rounded-2xl bg-card border border-line p-5 shadow-sm flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold text-ink">3. Proyectos & Web</span>
+          <span class="text-[11px] px-2 py-0.5 rounded bg-paper text-muted tabular-nums">Editorial · Slides</span>
+        </div>
+        <div class="rounded-xl bg-[#FAF9F6] p-4 border border-line space-y-3">
+          <div class="flex items-center justify-between border-b border-line pb-2">
+            <span class="text-xs font-bold tracking-tight">ESTUDIO NORTE</span>
+            <span class="text-[11px] text-muted tabular-nums">PROYECTO 04</span>
+          </div>
+          <h3 class="text-lg font-semibold leading-snug text-ink">Identidad visual clara, cercana y adaptable.</h3>
+          <p class="text-xs text-muted leading-relaxed">Funciona igual de bien en un titular de portada que en una tabla financiera.</p>
+          <div class="pt-1 flex items-center justify-between text-[11px] font-medium text-ink tabular-nums">
+            <span>Presupuesto: $12,400</span>
+            <span class="text-accent">Ver caso →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <script>
-    // Each glyph is defined in a 100x100 em-box:
-    // Cap height = 20, x-height = 40, Baseline = 78, Descender = 93
-    const UPPER = [
-      { ch: 'A', paths: ['M 24 78 L 50 20 L 76 78', 'M 33 58 Q 50 53 67 58'] },
-      { ch: 'B', paths: ['M 28 78 L 28 20 L 55 20 C 68 20 73 27 73 35 C 73 43 68 48 55 48 L 28 48', 'M 55 48 C 70 48 76 55 76 64 C 76 73 69 78 55 78 L 28 78'] },
-      { ch: 'C', paths: ['M 74 31 C 68 22 59 19 49 19 C 32 19 23 32 23 49 C 23 66 32 79 49 79 C 60 79 69 75 74 66'] },
-      { ch: 'D', paths: ['M 27 78 L 27 20 L 49 20 C 67 20 77 32 77 49 C 77 66 67 78 49 78 Z'] },
-      { ch: 'E', paths: ['M 71 20 L 30 20 L 30 78 L 72 78', 'M 30 48 L 64 48'] },
-      { ch: 'F', paths: ['M 71 20 L 31 20 L 31 78', 'M 31 49 L 64 49'] },
-      { ch: 'G', paths: ['M 73 30 C 67 22 59 19 49 19 C 32 19 23 32 23 49 C 23 66 32 79 49 79 C 63 79 74 71 75 56 L 52 56'] },
-      { ch: 'H', paths: ['M 27 20 L 27 78', 'M 73 20 L 73 78', 'M 27 49 L 73 49'] },
-      { ch: 'I', paths: ['M 50 20 L 50 78', 'M 37 20 L 63 20', 'M 37 78 L 63 78'] },
-      { ch: 'J', paths: ['M 64 20 L 64 60 C 64 73 56 79 45 79 C 36 79 30 74 28 67'] },
-      { ch: 'K', paths: ['M 28 20 L 28 78', 'M 72 20 L 34 50 L 73 78'] },
-      { ch: 'L', paths: ['M 31 20 L 31 70 C 31 76 35 78 42 78 L 72 78'] },
-      { ch: 'M', paths: ['M 21 78 L 21 20 L 50 58 L 79 20 L 79 78'] },
-      { ch: 'N', paths: ['M 26 78 L 26 20 L 74 78 L 74 20'] },
-      { ch: 'Ñ', paths: ['M 26 78 L 26 26 L 74 78 L 74 26', 'M 33 14 Q 42 9 50 14 Q 58 19 67 14'] },
-      { ch: 'O', paths: ['M 50 19 C 32 19 22 32 22 49 C 22 66 32 79 50 79 C 68 79 78 66 78 49 C 78 32 68 19 50 19 Z'] },
-      { ch: 'P', paths: ['M 29 78 L 29 20 L 56 20 C 69 20 75 28 75 37 C 75 46 69 54 56 54 L 29 54'] },
-      { ch: 'Q', paths: ['M 50 19 C 32 19 22 32 22 49 C 22 66 32 79 50 79 C 68 79 78 66 78 49 C 78 32 68 19 50 19 Z', 'M 57 63 C 64 69 70 77 79 82'] },
-      { ch: 'R', paths: ['M 28 78 L 28 20 L 55 20 C 68 20 74 27 74 36 C 74 45 68 52 55 52 L 28 52', 'M 52 52 C 63 61 68 74 76 78'] },
-      { ch: 'S', paths: ['M 72 30 C 67 22 59 19 49 19 C 35 19 27 26 27 35 C 27 45 37 48 51 51 C 65 54 74 59 74 68 C 74 75 64 79 50 79 C 37 79 29 74 25 66'] },
-      { ch: 'T', paths: ['M 22 20 Q 50 22 78 20', 'M 50 21 L 50 78'] },
-      { ch: 'U', paths: ['M 27 20 L 27 57 C 27 72 37 79 50 79 C 63 79 73 72 73 57 L 73 20'] },
-      { ch: 'V', paths: ['M 24 20 L 50 78 L 76 20'] },
-      { ch: 'W', paths: ['M 18 20 L 34 78 L 50 36 L 66 78 L 82 20'] },
-      { ch: 'X', paths: ['M 25 20 L 75 78', 'M 75 20 L 25 78'] },
-      { ch: 'Y', paths: ['M 25 20 L 50 51 L 75 20', 'M 50 51 C 50 64 49 74 44 79'] },
-      { ch: 'Z', paths: ['M 26 20 L 74 20 L 26 78 L 74 78'] },
-    ];
+    const upper = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZÁÉÍÓÚ'.split('');
+    const lower = 'abcdefghijklmnñopqrstuvwxyzáéíóú'.split('');
+    const nums  = '0123456789.,:;¿?¡!-+/()%&$@#'.split('');
 
-    const LOWER = [
-      { ch: 'a', paths: ['M 33 45 C 39 40 48 39 56 40 C 65 41 70 47 70 55 L 70 78', 'M 70 57 L 45 57 C 34 57 29 62 29 68 C 29 75 36 79 47 79 C 57 79 66 74 70 67'] },
-      { ch: 'b', paths: ['M 31 18 L 31 78', 'M 31 53 C 35 43 44 39 53 39 C 65 39 73 47 73 59 C 73 71 65 79 53 79 C 43 79 35 74 31 66'] },
-      { ch: 'c', paths: ['M 70 48 C 66 42 59 39 51 39 C 38 39 29 47 29 59 C 29 71 38 79 51 79 C 60 79 67 75 70 69'] },
-      { ch: 'd', paths: ['M 69 18 L 69 78', 'M 69 53 C 65 43 56 39 47 39 C 35 39 27 47 27 59 C 27 71 35 79 47 79 C 57 79 65 74 69 66'] },
-      { ch: 'e', paths: ['M 30 58 L 71 58 C 71 45 62 39 50 39 C 37 39 28 48 28 59 C 28 71 37 79 51 79 C 60 79 66 76 70 71'] },
-      { ch: 'f', paths: ['M 65 21 C 61 18 56 18 52 20 C 46 22 44 27 44 35 L 44 78', 'M 33 42 L 61 42'] },
-      { ch: 'g', paths: ['M 69 41 L 69 77 C 69 89 60 94 48 94 C 39 94 33 91 30 86', 'M 69 53 C 65 43 56 39 47 39 C 35 39 27 47 27 59 C 27 71 35 78 47 78 C 57 78 65 73 69 65'] },
-      { ch: 'h', paths: ['M 31 18 L 31 78', 'M 31 53 C 35 43 43 39 52 39 C 63 39 69 46 69 57 L 69 78'] },
-      { ch: 'i', paths: ['M 50 41 L 50 78', 'M 50 24 L 50 25'] },
-      { ch: 'j', paths: ['M 57 41 L 57 79 C 57 89 51 94 42 94 C 37 94 34 92 32 90', 'M 57 24 L 57 25'] },
-      { ch: 'k', paths: ['M 32 18 L 32 78', 'M 68 40 L 36 59 L 70 78'] },
-      { ch: 'l', paths: ['M 48 18 L 48 70 C 48 76 51 78 58 78'] },
-      { ch: 'm', paths: ['M 20 78 L 20 40', 'M 20 52 C 23 43 30 39 37 39 C 45 39 50 45 50 54 L 50 78', 'M 50 52 C 53 43 60 39 67 39 C 75 39 80 45 80 54 L 80 78'] },
-      { ch: 'n', paths: ['M 31 78 L 31 40', 'M 31 53 C 35 43 43 39 52 39 C 63 39 69 46 69 57 L 69 78'] },
-      { ch: 'ñ', paths: ['M 31 78 L 31 41', 'M 31 54 C 35 44 43 40 52 40 C 63 40 69 47 69 58 L 69 78', 'M 34 28 Q 42 23 50 28 Q 58 33 66 28'] },
-      { ch: 'o', paths: ['M 50 39 C 37 39 28 47 28 59 C 28 71 37 79 50 79 C 63 79 72 71 72 59 C 72 47 63 39 50 39 Z'] },
-      { ch: 'p', paths: ['M 31 40 L 31 93', 'M 31 53 C 35 43 44 39 53 39 C 65 39 73 47 73 59 C 73 71 65 79 53 79 C 43 79 35 74 31 66'] },
-      { ch: 'q', paths: ['M 69 40 L 69 93', 'M 69 53 C 65 43 56 39 47 39 C 35 39 27 47 27 59 C 27 71 35 79 47 79 C 57 79 65 74 69 66'] },
-      { ch: 'r', paths: ['M 35 78 L 35 40', 'M 35 54 C 39 44 47 39 58 39 C 62 39 65 40 67 41'] },
-      { ch: 's', paths: ['M 67 47 C 63 41 56 39 49 39 C 38 39 32 44 32 50 C 32 57 40 59 51 61 C 62 63 69 66 69 72 C 69 77 61 79 50 79 C 40 79 34 76 30 70'] },
-      { ch: 't', paths: ['M 46 23 L 46 68 C 46 75 50 79 58 79 C 61 79 64 78 66 77', 'M 33 41 L 63 41'] },
-      { ch: 'u', paths: ['M 31 40 L 31 63 C 31 74 38 79 48 79 C 58 79 66 73 69 64', 'M 69 40 L 69 78'] },
-      { ch: 'v', paths: ['M 29 40 L 50 78 L 71 40'] },
-      { ch: 'w', paths: ['M 21 40 L 35 78 L 50 48 L 65 78 L 79 40'] },
-      { ch: 'x', paths: ['M 30 40 L 70 78', 'M 70 40 L 30 78'] },
-      { ch: 'y', paths: ['M 30 40 L 50 75', 'M 70 40 L 46 86 C 42 92 38 94 32 94'] },
-      { ch: 'z', paths: ['M 31 40 L 69 40 L 31 78 L 69 78'] },
-    ];
-
-    const NUMS = [
-      { ch: '0', paths: ['M 50 19 C 34 19 26 32 26 49 C 26 66 34 79 50 79 C 66 79 74 66 74 49 C 74 32 66 19 50 19 Z'] },
-      { ch: '1', paths: ['M 36 31 L 52 20 L 52 78', 'M 36 78 L 66 78'] },
-      { ch: '2', paths: ['M 30 33 C 33 23 41 19 51 19 C 63 19 71 26 71 35 C 71 46 60 54 30 78 L 72 78'] },
-      { ch: '3', paths: ['M 31 27 C 36 21 43 19 51 19 C 63 19 70 25 70 33 C 70 41 64 46 53 48 C 65 49 72 56 72 65 C 72 74 63 79 50 79 C 40 79 33 75 29 69'] },
-      { ch: '4', paths: ['M 59 78 L 59 20 L 26 61 L 73 61'] },
-      { ch: '5', paths: ['M 68 20 L 33 20 L 31 46 C 36 42 43 40 50 40 C 64 40 72 48 72 59 C 72 71 63 79 49 79 C 39 79 32 75 28 69'] },
-      { ch: '6', paths: ['M 66 24 C 61 20 55 19 49 19 C 35 19 27 31 27 51 C 27 69 36 79 51 79 C 64 79 73 70 73 59 C 73 48 64 41 52 41 C 41 41 32 46 28 55'] },
-      { ch: '7', paths: ['M 27 20 L 72 20 L 42 78'] },
-      { ch: '8', paths: ['M 50 47 C 61 47 68 41 68 33 C 68 24 60 19 50 19 C 40 19 32 24 32 33 C 32 41 39 47 50 47 Z', 'M 50 47 C 36 47 28 54 28 64 C 28 73 37 79 50 79 C 63 79 72 73 72 64 C 72 54 64 47 50 47 Z'] },
-      { ch: '9', paths: ['M 34 74 C 39 78 45 79 51 79 C 65 79 73 67 73 47 C 73 29 64 19 49 19 C 36 19 27 28 27 39 C 27 50 36 57 48 57 C 59 57 68 52 72 43'] },
-    ];
-
-    const SYMBOLS = [
-      { ch: '.', name: 'punto', paths: ['M 50 76 L 50 78'] },
-      { ch: ',', name: 'coma', paths: ['M 51 74 C 51 80 48 85 43 89'] },
-      { ch: ':', name: 'dos-puntos', paths: ['M 50 44 L 50 46', 'M 50 76 L 50 78'] },
-      { ch: ';', name: 'punto-coma', paths: ['M 51 44 L 51 46', 'M 51 74 C 51 80 48 85 43 89'] },
-      { ch: '!', name: 'exclamacion', paths: ['M 50 20 L 50 61', 'M 50 76 L 50 78'] },
-      { ch: '¡', name: 'exclamacion-abre', paths: ['M 50 36 L 50 78', 'M 50 20 L 50 22'] },
-      { ch: '?', name: 'interrogacion', paths: ['M 33 32 C 35 23 42 19 51 19 C 61 19 68 25 68 34 C 68 44 50 48 50 61', 'M 50 76 L 50 78'] },
-      { ch: '¿', name: 'interrogacion-abre', paths: ['M 67 65 C 65 74 58 78 49 78 C 39 78 32 72 32 63 C 32 53 50 49 50 36', 'M 50 20 L 50 22'] },
-      { ch: '-', name: 'guion', paths: ['M 33 53 L 67 53'] },
-      { ch: '+', name: 'mas', paths: ['M 30 52 L 70 52', 'M 50 32 L 50 72'] },
-      { ch: '/', name: 'barra', paths: ['M 66 19 L 34 80'] },
-      { ch: '(', name: 'paren-abre', paths: ['M 59 17 C 44 31 44 67 59 83'] },
-      { ch: ')', name: 'paren-cierra', paths: ['M 41 17 C 56 31 56 67 41 83'] },
-      { ch: '&', name: 'ampersand', paths: ['M 72 78 L 41 44 C 35 38 34 31 38 25 C 42 19 52 19 57 25 C 61 30 59 38 50 43 C 36 50 27 57 27 66 C 27 74 35 79 46 79 C 56 79 65 73 71 61'] },
-      { ch: '%', name: 'porcentaje', paths: ['M 71 20 L 29 78', 'M 33 23 C 27 23 23 27 23 32 C 23 37 27 41 33 41 C 39 41 43 37 43 32 C 43 27 39 23 33 23 Z', 'M 67 57 C 61 57 57 61 57 66 C 57 71 61 75 67 75 C 73 75 77 71 77 66 C 77 61 73 57 67 57 Z'] },
-      { ch: '$', name: 'dolar', paths: ['M 50 13 L 50 85', 'M 69 30 C 64 23 57 21 49 21 C 37 21 30 27 30 35 C 30 44 39 47 51 50 C 63 53 71 57 71 66 C 71 73 62 78 50 78 C 39 78 32 74 28 67'] },
-      { ch: '@', name: 'arroba', paths: ['M 62 49 C 62 41 56 36 49 36 C 41 36 36 42 36 50 C 36 58 41 63 49 63 C 56 63 62 58 62 49 Z', 'M 62 38 L 62 56 C 62 62 66 65 71 64 C 77 62 80 55 80 47 C 80 30 67 19 50 19 C 32 19 20 32 20 50 C 20 68 33 80 51 80 C 60 80 68 77 73 72'] },
-      { ch: '#', name: 'numeral', paths: ['M 39 20 L 32 78', 'M 66 20 L 59 78', 'M 24 40 L 76 40', 'M 21 60 L 73 60'] },
-    ];
-
-    const GROUPS = [
-      { title: 'Mayúsculas (A–Z + Ñ)', subtitle: '27 glifos vectoriales · Altura de mayúsculas y=20', items: UPPER },
-      { title: 'Minúsculas (a–z + ñ)', subtitle: '27 glifos vectoriales · Altura x=40, descendente y=93', items: LOWER },
-      { title: 'Números (0–9)', subtitle: '10 numerales tabulares para interfaces, relojes y tablas', items: NUMS },
-      { title: 'Símbolos y Puntuación', subtitle: '18 signos esenciales en español y proyectos digitales', items: SYMBOLS },
-    ];
-
-    function buildGlyphSvg(item, standalone = false) {
-      const guides = standalone ? '' : `
-        <g class="metric-guide">
-          <line x1="6" y1="20" x2="94" y2="20" stroke="#CBD5E1" stroke-width="0.7" stroke-dasharray="2 2"/>
-          <line x1="6" y1="40" x2="94" y2="40" stroke="#E2E8F0" stroke-width="0.7" stroke-dasharray="2 2"/>
-          <line x1="6" y1="78" x2="94" y2="78" stroke="#93C5FD" stroke-width="0.9"/>
-        </g>`;
-      const pathTags = item.paths.map(d =>
-        `<path d="${d}" fill="none" stroke="currentColor" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>`
+    function fillGrid(id, chars) {
+      const el = document.getElementById(id);
+      el.innerHTML = chars.map(c =>
+        `<div class="glyph-cell rounded-lg bg-paper border border-line/70 py-1.5 select-none cursor-default">${c}</div>`
       ).join('');
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-full h-full">${guides}${pathTags}</svg>`;
+    }
+    fillGrid('upperGrid', upper);
+    fillGrid('lowerGrid', lower);
+    fillGrid('numGrid', nums);
+
+    const weightNames = {
+      300: 'Light', 400: 'Regular', 500: 'Medium',
+      600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold'
+    };
+
+    function updateTester() {
+      const size = document.getElementById('sizeRange').value;
+      const weight = document.getElementById('weightRange').value;
+      const track = (document.getElementById('trackRange').value / 100).toFixed(2);
+
+      document.getElementById('sizeVal').textContent = `${size}px`;
+      document.getElementById('weightVal').textContent = `${weight} ${weightNames[weight] || ''}`;
+      document.getElementById('trackVal').textContent = `${track}em`;
+
+      const input = document.getElementById('testerInput');
+      input.style.fontSize = `${size}px`;
+      input.style.fontWeight = weight;
+      input.style.letterSpacing = `${track}em`;
     }
 
-    function renderAll() {
-      const container = document.getElementById('glyphSections');
-      container.innerHTML = GROUPS.map(g => `
-        <section class="rounded-2xl bg-white border border-[#E5E3DD] p-6 shadow-sm space-y-4">
-          <div class="flex items-baseline justify-between border-b border-[#E5E3DD] pb-3">
-            <h2 class="text-sm font-semibold text-[#111214]">${g.title}</h2>
-            <span class="text-xs text-[#666B75]">${g.subtitle}</span>
-          </div>
-          <div class="grid grid-cols-9 gap-3">
-            ${g.items.map(item => `
-              <button
-                type="button"
-                onclick='copyGlyph(${JSON.stringify(item)})'
-                title="Clic para copiar SVG de ${item.ch}"
-                class="glyph-card group rounded-xl bg-[#FAF9F6] border border-[#E5E3DD] p-2.5 flex flex-col items-center gap-1.5 cursor-pointer text-left"
-              >
-                <div class="w-16 h-16 text-[#111214]">
-                  ${buildGlyphSvg(item, false)}
-                </div>
-                <div class="w-full flex items-center justify-between px-1 text-[10px] text-[#666B75] group-hover:text-[#111214]">
-                  <span class="font-semibold">${item.ch}</span>
-                  <span class="opacity-0 group-hover:opacity-100 transition">SVG</span>
-                </div>
-              </button>
-            `).join('')}
-          </div>
-        </section>
-      `).join('');
-    }
+    function applyPreset(mode) {
+      const sizeEl = document.getElementById('sizeRange');
+      const weightEl = document.getElementById('weightRange');
+      const trackEl = document.getElementById('trackRange');
+      const input = document.getElementById('testerInput');
 
-    function copyGlyph(item) {
-      const rawSvg = buildGlyphSvg(item, true).replace('class="w-full h-full"', 'width="100" height="100"').replace(/currentColor/g, '#111214');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(rawSvg);
+      if (mode === 'casual') {
+        sizeEl.value = 40; weightEl.value = 600; trackEl.value = -2;
+        input.value = 'Diseño claro para cualquier pantalla, de bolsillo a sala.';
+      } else if (mode === 'formal') {
+        sizeEl.value = 34; weightEl.value = 400; trackEl.value = 0;
+        input.value = 'Reporte Trimestral · Arquitectura y Sistemas Digitales 2026';
+      } else if (mode === 'mobile') {
+        sizeEl.value = 18; weightEl.value = 500; trackEl.value = 0;
+        input.value = 'Tu pedido llegó a la puerta. Toca para ver los detalles de entrega.';
+      } else if (mode === 'tv') {
+        sizeEl.value = 52; weightEl.value = 700; trackEl.value = 1;
+        input.value = 'CONTINUAR VIENDO · EPISODIO 04';
       }
-      const toast = document.getElementById('toast');
-      toast.textContent = `Glifo "${item.ch}" copiado como SVG`;
-      toast.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 1800);
+      updateTester();
     }
-
-    function toggleGuides() {
-      const root = document.getElementById('sheetRoot');
-      const btn = document.getElementById('guideBtn');
-      const isOn = root.classList.toggle('guides-on');
-      btn.textContent = isOn ? 'Ocultar guías' : 'Mostrar guías';
-    }
-
-    renderAll();
   </script>
 </body>
 </html>
